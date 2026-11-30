@@ -33,3 +33,4 @@ jupyter nbconvert --to notebook --execute fcd_f1.ipynb --output fcd_f1.ipynb
 | Source | URL | Licence | Version | Download date |
 |---|---|---|---|---|
 | RaceData (TracingInsights mirror of the Ergast/Jolpica F1 data) | https://github.com/TracingInsights/RaceData | CC0 1.0 | commit fdaf8bc | 2026-11-30 |
+| Wikipedia (circuit articles) | https://en.wikipedia.org | CC BY-SA 4.0 | articles as of 2026-11-30 | 2026-11-30 |
