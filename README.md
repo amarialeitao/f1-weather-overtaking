@@ -22,7 +22,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Then run the notebook:
+Then run the notebook. The first run fetches hourly weather into `data/raw/weather/` (one JSON per race, needs internet); later runs read that cache.
 
 ```
 jupyter nbconvert --to notebook --execute fcd_f1.ipynb --output fcd_f1.ipynb
@@ -34,3 +34,4 @@ jupyter nbconvert --to notebook --execute fcd_f1.ipynb --output fcd_f1.ipynb
 |---|---|---|---|---|
 | RaceData (TracingInsights mirror of the Ergast/Jolpica F1 data) | https://github.com/TracingInsights/RaceData | CC0 1.0 | commit fdaf8bc | 2026-11-30 |
 | Wikipedia (circuit articles) | https://en.wikipedia.org | CC BY-SA 4.0 | articles as of 2026-11-30 | 2026-11-30 |
+| Open-Meteo Historical Weather API | https://open-meteo.com | CC BY 4.0 | ERA5-Land reanalysis | fetched on first run |
