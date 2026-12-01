@@ -22,7 +22,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-`setuptools` is pinned below 81 because ydata-profiling imports `pkg_resources`, which later versions removed.
+`setuptools` is pinned to 80.10.2 (ydata-profiling needs `pkg_resources`, removed in setuptools 82).
 
 Then run the notebook. The first run fetches hourly weather into `data/raw/weather/` (one JSON per race, needs internet); later runs read that cache.
 
