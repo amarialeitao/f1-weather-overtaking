@@ -431,7 +431,7 @@ virtual_safety_cars,2022 Australian Grand Prix,2022,Australian Grand Prix,1076,1
 virtual_safety_cars,2022 Austrian Grand Prix,2022,Austrian Grand Prix,1084,1.0,exact
 virtual_safety_cars,2022 Azerbaijan Grand Prix,2022,Azerbaijan Grand Prix,1081,1.0,exact
 virtual_safety_cars,2022 Azerbaijan Grand Prix,2022,Azerbaijan Grand Prix,1081,1.0,exact
-virtual_safety_cars,2022 Brazilian Grand Prix,2022,São Paulo Grand Prix,1095,0.8421052631578947,manual
+virtual_safety_cars,2022 Brazilian Grand Prix,2022,São Paulo Grand Prix,1095,,manual
 virtual_safety_cars,2022 Canadian Grand Prix,2022,Canadian Grand Prix,1082,1.0,exact
 virtual_safety_cars,2022 Canadian Grand Prix,2022,Canadian Grand Prix,1082,1.0,exact
 virtual_safety_cars,2022 Dutch Grand Prix,2022,Dutch Grand Prix,1088,1.0,exact
@@ -482,8 +482,8 @@ virtual_safety_cars,2026 Australian Grand Prix,2026,Australian Grand Prix,1169,1
 virtual_safety_cars,2026 Austrian Grand Prix,2026,Austrian Grand Prix,1176,1.0,exact
 virtual_safety_cars,2026 Austrian Grand Prix,2026,Austrian Grand Prix,1176,1.0,exact
 virtual_safety_cars,2026 Bahrain Grand Prix in Malaysia,2026,Bahrain Grand Prix in Malaysia,1184,1.0,exact
-virtual_safety_cars,2026 Barcelona-Catalunya Grand Prix,2026,Barcelona Grand Prix,1175,0.8,manual
-virtual_safety_cars,2026 Barcelona-Catalunya Grand Prix,2026,Barcelona Grand Prix,1175,0.8,manual
+virtual_safety_cars,2026 Barcelona-Catalunya Grand Prix,2026,Barcelona Grand Prix,1175,,manual
+virtual_safety_cars,2026 Barcelona-Catalunya Grand Prix,2026,Barcelona Grand Prix,1175,,manual
 virtual_safety_cars,2026 British Grand Prix,2026,British Grand Prix,1177,1.0,exact
 virtual_safety_cars,2026 British Grand Prix,2026,British Grand Prix,1177,1.0,exact
 virtual_safety_cars,2026 Canadian Grand Prix,2026,Canadian Grand Prix,1173,1.0,exact
