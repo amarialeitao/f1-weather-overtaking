@@ -58,8 +58,8 @@ The project uses public race results and weather records. The results concern na
 Create an environment with Python 3.11, either with conda or with a venv, and install the pinned requirements.
 
 ```
-conda create -n fcd-f1 python=3.11
-conda activate fcd-f1
+conda create -n f1-weather python=3.11
+conda activate f1-weather
 pip install -r requirements.txt
 ```
 
@@ -76,5 +76,5 @@ pip install -r requirements.txt
 Then run the notebook. The first run fetches hourly weather into `data/raw/weather/` (one JSON per race, needs internet); later runs read that cache.
 
 ```
-jupyter nbconvert --to notebook --execute fcd_f1.ipynb --output fcd_f1.ipynb
+jupyter nbconvert --to notebook --execute f1_weather_overtaking.ipynb --output f1_weather_overtaking.ipynb
 ```
