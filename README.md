@@ -1,8 +1,57 @@
-# Driver or Car? Explaining Formula 1 race outcomes
+# Rain, Grid and Overtakes: how weather shapes Formula 1 races
 
-How much of an F1 race outcome is explained by the car versus the driver, and did the 2022 ground-effect regulations shift that balance?
+How does the weather affect the chances of Formula 1 drivers winning? How do weather conditions relate to the positions drivers gain or lose from the starting grid, and to the amount of overtaking in a race?
 
-The analysis covers the 2014-2026 seasons (2013 is loaded only as history for rolling features). A classification model predicts whether an entry finishes in the top 10, and the explanation is split by feature group (car, driver, context) in two regulation eras.
+Group project for Foundations of Data Science (MSc Data Science, 2026/27).
+
+## Analytical goals
+
+- **Predictive:** predict whether the chances of overtaking are higher or lower under given weather conditions.
+- **Descriptive / exploratory:** identify which weather factors (rain, temperature, wind, humidity) are most strongly associated with positions gained or lost and with the number of overtakes, and how weather changes the chance of winning from a given grid position.
+
+The analysis covers the 2014–2026 seasons. Models are compared in pairs: an interpretable model (logistic regression) and a black-box model (random forest) explained with SHAP.
+
+## Data sources
+
+| Source | Used for | URL | Licence | Version / download date |
+|---|---|---|---|---|
+| Formula 1 World Championship (Ergast data, Kaggle) | race results, grid and finishing positions, circuits, status | https://www.kaggle.com/datasets/rohanrao/formula-1-world-championship-1950-2020 | CC0 1.0 | reference dataset |
+| RaceData (TracingInsights, updated copy of the same Ergast tables, plus safety car, VSC and red-flag tables) | same tables through the 2026 season | https://github.com/TracingInsights/RaceData | CC0 1.0 | commit fdaf8bc, 2026-11-30 |
+| Open-Meteo Historical Weather API | hourly rain, temperature, wind at each circuit during the race | https://open-meteo.com/en/docs/historical-weather-api | CC BY 4.0 | ERA5-Land reanalysis, fetched on first run |
+| TracingInsights raw session data | trackside weather (air and track temperature, humidity, rainfall, wind) from 2018, to compare with Open-Meteo | https://tracinginsights.com/analysis/download-raw-data/ | see source | to be downloaded |
+| RacingPass overtaking data | number of overtakes per Grand Prix | https://racingpass.net/past-seasons/ | see source | to be collected |
+| Wikipedia circuit articles | circuit length, number of corners, street circuit | https://en.wikipedia.org | CC BY-SA 4.0 | articles as of 2026-11-30 |
+
+## Known data issues
+
+- Some entries are missing their starting or finishing position, or have them entered incorrectly.
+- Team and driver names change over time (for example Toro Rosso → AlphaTauri → RB).
+- Some races are not representative, such as the 2021 Belgian GP (no racing laps, half points).
+- Different sources report different weather conditions for the same race: Open-Meteo is a regional reanalysis, the trackside data is measured at the circuit.
+- Lap and session times differ between sources and formats.
+
+## Data cleaning and integration
+
+Missing or inconsistent values are cross-referenced with a second source. When a record is confirmed by both sources, the information is merged into a single row so that it is not counted twice. Entries that cannot be completed from any source are excluded.
+
+Names are standardized before matching. Records are matched exactly where possible, then by string similarity with manual review of borderline cases. Renamed teams are mapped to one team lineage with a conversion table.
+
+The integrated data follows a relational model: one table of race entries (driver × race) and one table of races (weather, overtakes, circuit, safety cars), linked by race. Derived variables include the change in position (grid minus finishing position).
+
+## Features
+
+The variables used for prediction are chosen and justified in the notebook. Each feature is known before or at the start of the race, and each comes with a reason for its inclusion:
+
+| Group | Features | Why |
+|---|---|---|
+| Weather | rain in the race window, air and track temperature, wind, humidity | the factors under study; rain lowers grip and changes strategy |
+| Circuit | length, number of corners, street circuit | some tracks are hard to overtake on regardless of weather |
+| Starting position | grid position | drivers starting further back have more positions to gain |
+| Team strength | recent team form | separates the effect of weather from the effect of a fast car |
+
+## Ethics
+
+The project uses public race results and weather records. The results concern named professional drivers and are public; no personal attributes beyond race performance are used. Results describe associations in historical data and are not judgements of drivers or teams.
 
 ## How to run
 
@@ -29,11 +78,3 @@ Then run the notebook. The first run fetches hourly weather into `data/raw/weath
 ```
 jupyter nbconvert --to notebook --execute fcd_f1.ipynb --output fcd_f1.ipynb
 ```
-
-## Data sources
-
-| Source | URL | Licence | Version | Download date |
-|---|---|---|---|---|
-| RaceData (TracingInsights mirror of the Ergast/Jolpica F1 data) | https://github.com/TracingInsights/RaceData | CC0 1.0 | commit fdaf8bc | 2026-11-30 |
-| Wikipedia (circuit articles) | https://en.wikipedia.org | CC BY-SA 4.0 | articles as of 2026-11-30 | 2026-11-30 |
-| Open-Meteo Historical Weather API | https://open-meteo.com | CC BY 4.0 | ERA5-Land reanalysis | fetched on first run |
