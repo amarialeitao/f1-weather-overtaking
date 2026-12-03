@@ -1,3 +1,16 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="Animated banner: a race car driving through the rain" width="100%">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/python-3.11-3776AB?logo=python&logoColor=white" alt="Python 3.11">
+  <img src="https://img.shields.io/badge/jupyter-notebook-F37626?logo=jupyter&logoColor=white" alt="Jupyter">
+  <img src="https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white" alt="pandas">
+  <img src="https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white" alt="scikit-learn">
+  <img src="https://img.shields.io/badge/seasons-2014--2026-c0392b" alt="Seasons 2014-2026">
+  <img src="https://img.shields.io/badge/status-in%20progress-yellow" alt="Status: in progress">
+</p>
+
 # Rain, Grid and Overtakes: how weather shapes Formula 1 races
 
 How does the weather affect the chances of Formula 1 drivers winning? How do weather conditions relate to the positions drivers gain or lose from the starting grid, and to the amount of overtaking in a race?
