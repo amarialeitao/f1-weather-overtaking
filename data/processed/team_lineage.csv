@@ -1,0 +1,23 @@
+constructorId,constructorRef,name,lineage
+1,mclaren,McLaren,mclaren
+3,williams,Williams,williams
+4,renault,Renault,alpine
+5,toro_rosso,Toro Rosso,racing_bulls
+6,ferrari,Ferrari,ferrari
+9,red_bull,Red Bull,red_bull
+10,force_india,Force India,aston_martin
+15,sauber,Sauber,sauber
+51,alfa,Alfa Romeo,sauber
+117,aston_martin,Aston Martin,aston_martin
+131,mercedes,Mercedes,mercedes
+206,marussia,Marussia,manor
+207,caterham,Caterham,caterham
+208,lotus_f1,Lotus F1,alpine
+209,manor,Manor Marussia,manor
+210,haas,Haas F1 Team,haas
+211,racing_point,Racing Point,aston_martin
+213,alphatauri,AlphaTauri,racing_bulls
+214,alpine,Alpine F1 Team,alpine
+215,rb,RB F1 Team,racing_bulls
+216,cadillac,Cadillac,cadillac
+217,audi,Audi,sauber

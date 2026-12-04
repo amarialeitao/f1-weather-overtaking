@@ -1,0 +1,34 @@
+circuit_name,circuitId,circuitRef,method,score
+Albert Park Circuit,1,albert_park,manual,0.7755102040816326
+Sepang International Circuit,2,sepang,exact,1.0
+Bahrain International Circuit,3,bahrain,exact,1.0
+Circuit de Barcelona-Catalunya,4,catalunya,exact,1.0
+Istanbul Park,5,istanbul,exact,1.0
+Circuit de Monaco,6,monaco,exact,1.0
+Circuit Gilles Villeneuve,7,villeneuve,exact,1.0
+Silverstone Circuit,9,silverstone,exact,1.0
+Hockenheimring,10,hockenheimring,exact,1.0
+Hungaroring,11,hungaroring,exact,1.0
+Circuit de Spa-Francorchamps,13,spa,exact,1.0
+Monza Circuit,14,monza,alias,
+Marina Bay Street Circuit,15,marina_bay,exact,1.0
+Shanghai International Circuit,17,shanghai,exact,1.0
+Autódromo José Carlos Pace,18,interlagos,exact,1.0
+Nürburgring,20,nurburgring,exact,1.0
+Imola Circuit,21,imola,alias,
+Suzuka Circuit,22,suzuka,exact,1.0
+Yas Marina Circuit,24,yas_marina,exact,1.0
+Autódromo Hermanos Rodríguez,32,rodriguez,exact,1.0
+Circuit Paul Ricard,34,ricard,exact,1.0
+Circuit Zandvoort,39,zandvoort,similar,0.8717948717948718
+Circuit of the Americas,69,americas,exact,1.0
+Red Bull Ring,70,red_bull_ring,exact,1.0
+Sirius Autodrom,71,sochi,alias,
+Baku City Circuit,73,baku,exact,1.0
+Algarve International Circuit,75,portimao,alias,
+Mugello Circuit,76,mugello,alias,
+Jeddah Corniche Circuit,77,jeddah,exact,1.0
+Lusail International Circuit,78,losail,similar,0.9642857142857143
+Miami International Autodrome,79,miami,exact,1.0
+Las Vegas Strip Circuit,80,vegas,similar,0.8679245283018868
+Madring,81,madring,exact,1.0
