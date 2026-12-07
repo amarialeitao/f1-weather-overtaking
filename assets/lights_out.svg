@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" width="560" height="120">
+  <title>Five start lights come on one by one and go out</title>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
+      .lamp { fill: #2a1111; animation-duration: 6s; animation-iteration-count: infinite; animation-timing-function: steps(1); }
+      .l1 { animation-name: l1; } .l2 { animation-name: l2; } .l3 { animation-name: l3; }
+      .l4 { animation-name: l4; } .l5 { animation-name: l5; }
+      @keyframes l1 { 0% { fill: #2a1111; } 10% { fill: #ff2d2d; } 60% { fill: #2a1111; } }
+      @keyframes l2 { 0% { fill: #2a1111; } 20% { fill: #ff2d2d; } 60% { fill: #2a1111; } }
+      @keyframes l3 { 0% { fill: #2a1111; } 30% { fill: #ff2d2d; } 60% { fill: #2a1111; } }
+      @keyframes l4 { 0% { fill: #2a1111; } 40% { fill: #ff2d2d; } 60% { fill: #2a1111; } }
+      @keyframes l5 { 0% { fill: #2a1111; } 50% { fill: #ff2d2d; } 60% { fill: #2a1111; } }
+      .go { opacity: 0; animation: go 6s steps(1) infinite; }
+      @keyframes go { 0% { opacity: 0; } 60% { opacity: 1; } 95% { opacity: 0; } }
+    </style>
+  </defs>
+  <rect width="560" height="120" rx="12" fill="#0d1117"/>
+  <rect x="40" y="14" width="480" height="10" rx="3" fill="#1f2329"/>
+  <g>
+    <rect x="60" y="24" width="64" height="64" rx="10" fill="#161a1f"/>
+    <rect x="152" y="24" width="64" height="64" rx="10" fill="#161a1f"/>
+    <rect x="244" y="24" width="64" height="64" rx="10" fill="#161a1f"/>
+    <rect x="336" y="24" width="64" height="64" rx="10" fill="#161a1f"/>
+    <rect x="428" y="24" width="64" height="64" rx="10" fill="#161a1f"/>
+    <circle class="lamp l1" cx="92" cy="56" r="20"/>
+    <circle class="lamp l2" cx="184" cy="56" r="20"/>
+    <circle class="lamp l3" cx="276" cy="56" r="20"/>
+    <circle class="lamp l4" cx="368" cy="56" r="20"/>
+    <circle class="lamp l5" cx="460" cy="56" r="20"/>
+  </g>
+  <text class="go" x="280" y="110" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="3" fill="#e5e7eb">LIGHTS OUT</text>
+</svg>
