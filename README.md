@@ -29,10 +29,10 @@ The analysis covers the 2014–2026 seasons. Models are compared in pairs: an in
 | Source | Used for | URL | Licence | Version / download date |
 |---|---|---|---|---|
 | Formula 1 World Championship (Ergast data, Kaggle) | race results, grid and finishing positions, circuits, status | https://www.kaggle.com/datasets/rohanrao/formula-1-world-championship-1950-2020 | CC0 1.0 | reference dataset |
-| RaceData (TracingInsights, updated copy of the same Ergast tables, plus safety car, VSC and red-flag tables) | same tables through the 2026 season | https://github.com/TracingInsights/RaceData | CC0 1.0 | commit fdaf8bc, 2026-11-30 |
+| RaceData (TracingInsights, updated copy of the same Ergast tables, plus safety car, VSC and red-flag tables and the lap_times and pit_stops tables) | same tables through the 2026 season, lap-by-lap positions and pit stops for the overtake count | https://github.com/TracingInsights/RaceData | CC0 1.0 | commit fdaf8bc, 2026-11-30 |
 | Open-Meteo Historical Weather API | hourly rain, temperature, wind at each circuit during the race | https://open-meteo.com/en/docs/historical-weather-api | CC BY 4.0 | ERA5-Land reanalysis, fetched on first run |
 | TracingInsights raw session data (official F1 live timing), fetched with the FastF1 library | trackside weather (air and track temperature, humidity, rainfall, wind) from 2018, to compare with Open-Meteo | https://tracinginsights.com/analysis/download-raw-data/ , https://github.com/theOehrly/Fast-F1 | see source | FastF1 3.10.0, fetched on first run |
-| RacingPass overtaking data | number of overtakes per Grand Prix, 2014-2023 and four races of 2024 | https://racingpass.net/past-seasons/ | terms of use to be checked | fetched on first run, one table per race |
+| RacingPass overtaking counts | validation sample, copied by hand: overtakes per Grand Prix for a few races, used only to check the overtake count computed from lap data | https://racingpass.net/past-seasons/ | terms of use to be checked | `data/raw/racingpass_sample.csv` (season, race, overtakes), copied by the project owner |
 | Wikipedia circuit articles | circuit length, number of corners, street circuit | https://en.wikipedia.org | CC BY-SA 4.0 | articles as of 2026-11-30 |
 
 ## Known data issues
@@ -88,7 +88,7 @@ pip install -r requirements.txt
 
 Then run the notebook. The first run fetches hourly weather into `data/raw/weather/` (one JSON per race, needs internet); later runs read that cache.
 
-The first run also downloads the RacingPass race pages into `data/raw/racingpass/` and the trackside weather with FastF1 into `data/raw/trackside_weather/` (needs internet and is slow: one request per page, one download per race). The trackside download is limited to 500 calls per hour, so the first fetch takes two or three runs about an hour apart. FastF1 keeps its own download cache in `~/.fastf1_cache`, outside the repository. FastF1 signs in to a Formula 1 account when `F1_USERNAME` and `F1_PASSWORD` are set as environment variables; without them it continues unauthenticated.
+The first run also downloads the trackside weather with FastF1 into `data/raw/trackside_weather/` (needs internet and is slow: one download per race). The trackside download is limited to 500 calls per hour, so the first fetch takes two or three runs about an hour apart. FastF1 keeps its own download cache in `~/.fastf1_cache`, outside the repository. FastF1 signs in to a Formula 1 account when `F1_USERNAME` and `F1_PASSWORD` are set as environment variables; without them it continues unauthenticated.
 
 ```
 jupyter nbconvert --to notebook --execute f1_weather_overtaking.ipynb --output f1_weather_overtaking.ipynb
