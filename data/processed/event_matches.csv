@@ -364,22 +364,6 @@ safety_cars,2025 Dutch Grand Prix,2025,Dutch Grand Prix,1159,1.0,exact
 safety_cars,2025 Azerbaijan Grand Prix,2025,Azerbaijan Grand Prix,1161,1.0,exact
 safety_cars,2025 São Paulo Grand Prix,2025,São Paulo Grand Prix,1165,1.0,exact
 safety_cars,2025 Qatar Grand Prix,2025,Qatar Grand Prix,1167,1.0,exact
-safety_cars,2026 Chinese Grand Prix,2026,Chinese Grand Prix,1170,1.0,exact
-safety_cars,2026 Japanese Grand Prix,2026,Japanese Grand Prix,1171,1.0,exact
-safety_cars,2026 Miami Grand Prix,2026,Miami Grand Prix,1172,1.0,exact
-safety_cars,2026 Monaco Grand Prix,2026,Monaco Grand Prix,1174,1.0,exact
-safety_cars,2026 Monaco Grand Prix,2026,Monaco Grand Prix,1174,1.0,exact
-safety_cars,2026 British Grand Prix,2026,British Grand Prix,1177,1.0,exact
-safety_cars,2026 Belgian Grand Prix,2026,Belgian Grand Prix,1178,1.0,exact
-safety_cars,2026 Italian Grand Prix,2026,Italian Grand Prix,1181,1.0,exact
-safety_cars,2026 Azerbaijan Grand Prix,2026,Azerbaijan Grand Prix,1183,1.0,exact
-safety_cars,2026 Azerbaijan Grand Prix,2026,Azerbaijan Grand Prix,1183,1.0,exact
-safety_cars,2026 Bahrain Grand Prix in Malaysia,2026,Bahrain Grand Prix in Malaysia,1184,1.0,exact
-safety_cars,2026 Bahrain Grand Prix in Malaysia,2026,Bahrain Grand Prix in Malaysia,1184,1.0,exact
-safety_cars,2026 Bahrain Grand Prix in Malaysia,2026,Bahrain Grand Prix in Malaysia,1184,1.0,exact
-safety_cars,2026 Mexico City Grand Prix,2026,Mexico City Grand Prix,1187,1.0,exact
-safety_cars,2026 Mexico City Grand Prix,2026,Mexico City Grand Prix,1187,1.0,exact
-safety_cars,2026 Las Vegas Grand Prix,2026,Las Vegas Grand Prix,1189,1.0,exact
 virtual_safety_cars,2015 Belgian Grand Prix,2015,Belgian Grand Prix,937,1.0,exact
 virtual_safety_cars,2015 British Grand Prix,2015,British Grand Prix,934,1.0,exact
 virtual_safety_cars,2015 Hungarian Grand Prix,2015,Hungarian Grand Prix,936,1.0,exact
@@ -476,30 +460,6 @@ virtual_safety_cars,2025 Miami Grand Prix,2025,Miami Grand Prix,1150,1.0,exact
 virtual_safety_cars,2025 Monaco Grand Prix,2025,Monaco Grand Prix,1152,1.0,exact
 virtual_safety_cars,2025 São Paulo Grand Prix,2025,São Paulo Grand Prix,1165,1.0,exact
 virtual_safety_cars,2025 United States Grand Prix,2025,United States Grand Prix,1163,1.0,exact
-virtual_safety_cars,2026 Australian Grand Prix,2026,Australian Grand Prix,1169,1.0,exact
-virtual_safety_cars,2026 Australian Grand Prix,2026,Australian Grand Prix,1169,1.0,exact
-virtual_safety_cars,2026 Australian Grand Prix,2026,Australian Grand Prix,1169,1.0,exact
-virtual_safety_cars,2026 Austrian Grand Prix,2026,Austrian Grand Prix,1176,1.0,exact
-virtual_safety_cars,2026 Austrian Grand Prix,2026,Austrian Grand Prix,1176,1.0,exact
-virtual_safety_cars,2026 Bahrain Grand Prix in Malaysia,2026,Bahrain Grand Prix in Malaysia,1184,1.0,exact
-virtual_safety_cars,2026 Barcelona-Catalunya Grand Prix,2026,Barcelona Grand Prix,1175,,manual
-virtual_safety_cars,2026 Barcelona-Catalunya Grand Prix,2026,Barcelona Grand Prix,1175,,manual
-virtual_safety_cars,2026 British Grand Prix,2026,British Grand Prix,1177,1.0,exact
-virtual_safety_cars,2026 British Grand Prix,2026,British Grand Prix,1177,1.0,exact
-virtual_safety_cars,2026 Canadian Grand Prix,2026,Canadian Grand Prix,1173,1.0,exact
-virtual_safety_cars,2026 Canadian Grand Prix,2026,Canadian Grand Prix,1173,1.0,exact
-virtual_safety_cars,2026 Canadian Grand Prix,2026,Canadian Grand Prix,1173,1.0,exact
-virtual_safety_cars,2026 Dutch Grand Prix,2026,Dutch Grand Prix,1180,1.0,exact
-virtual_safety_cars,2026 Dutch Grand Prix,2026,Dutch Grand Prix,1180,1.0,exact
-virtual_safety_cars,2026 Hungarian Grand Prix,2026,Hungarian Grand Prix,1179,1.0,exact
-virtual_safety_cars,2026 Italian Grand Prix,2026,Italian Grand Prix,1181,1.0,exact
-virtual_safety_cars,2026 Mexico City Grand Prix,2026,Mexico City Grand Prix,1187,1.0,exact
-virtual_safety_cars,2026 Qatar Grand Prix,2026,Qatar Grand Prix,1190,1.0,exact
-virtual_safety_cars,2026 Singapore Grand Prix,2026,Singapore Grand Prix,1185,1.0,exact
-virtual_safety_cars,2026 Singapore Grand Prix,2026,Singapore Grand Prix,1185,1.0,exact
-virtual_safety_cars,2026 Spanish Grand Prix,2026,Spanish Grand Prix,1182,1.0,exact
-virtual_safety_cars,2026 United States Grand Prix,2026,United States Grand Prix,1186,1.0,exact
-virtual_safety_cars,2026 United States Grand Prix,2026,United States Grand Prix,1186,1.0,exact
 red_flags,1950 Indianapolis 500,1950,Indianapolis 500,835,1.0,exact
 red_flags,1971 Canadian Grand Prix,1971,Canadian Grand Prix,641,1.0,exact
 red_flags,1973 British Grand Prix,1973,British Grand Prix,613,1.0,exact
@@ -598,8 +558,3 @@ red_flags,2023 São Paulo Grand Prix,2023,São Paulo Grand Prix,1118,1.0,exact
 red_flags,2024 Japanese Grand Prix,2024,Japanese Grand Prix,1124,1.0,exact
 red_flags,2024 Monaco Grand Prix,2024,Monaco Grand Prix,1128,1.0,exact
 red_flags,2024 São Paulo Grand Prix,2024,São Paulo Grand Prix,1141,1.0,exact
-red_flags,2026 Monaco Grand Prix,2026,Monaco Grand Prix,1174,1.0,exact
-red_flags,2026 Dutch Grand Prix,2026,Dutch Grand Prix,1180,1.0,exact
-red_flags,2026 Italian Grand Prix,2026,Italian Grand Prix,1181,1.0,exact
-red_flags,2026 Bahrain Grand Prix in Malaysia,2026,Bahrain Grand Prix in Malaysia,1184,1.0,exact
-red_flags,2026 Mexico City Grand Prix,2026,Mexico City Grand Prix,1187,1.0,exact
