@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430">
+  <title>Classification of the factors that decide whether a finisher gains places; rain is shown as a retirement</title>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
+      .head { font-size: 13px; font-weight: 700; letter-spacing: 2px; fill: #9fb3c8; }
+      .title { font-size: 24px; font-weight: 700; fill: #ffffff; }
+      .pos { font-size: 20px; font-weight: 800; fill: #0d1117; }
+      .name { font-size: 19px; font-weight: 700; fill: #ffffff; letter-spacing: .5px; }
+      .gap { font-size: 16px; fill: #cbd5e1; }
+      .note { font-size: 12.5px; fill: #8b98a9; }
+      .row { opacity: 0; animation: in .5s ease-out forwards; }
+      .r1 { animation-delay: .2s; } .r2 { animation-delay: .5s; } .r3 { animation-delay: .8s; }
+      .r4 { animation-delay: 1.1s; } .r5 { animation-delay: 1.4s; } .r6 { animation-delay: 1.9s; }
+      @keyframes in { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+      .dnf { animation: flash 1.2s steps(2) 2.6s infinite; }
+      @keyframes flash { 50% { fill: #7f1d1d; } }
+    </style>
+  </defs>
+
+  <rect width="760" height="430" rx="14" fill="#0d1117"/>
+  <rect x="0" y="0" width="760" height="64" rx="14" fill="#161b22"/>
+  <rect x="0" y="50" width="760" height="14" fill="#161b22"/>
+  <text x="28" y="27" class="head">CLASSIFICATION</text>
+  <text x="28" y="52" class="title">What decides whether a finisher gains places?</text>
+
+  <!-- P1 -->
+  <g class="row r1">
+    <rect x="20" y="80" width="720" height="44" rx="6" fill="#1f2937"/>
+    <rect x="20" y="80" width="54" height="44" rx="6" fill="#facc15"/>
+    <text x="47" y="109" class="pos" text-anchor="middle">P1</text>
+    <rect x="86" y="88" width="5" height="28" fill="#60a5fa"/>
+    <text x="104" y="109" class="name">GRID POSITION</text>
+    <text x="722" y="109" class="gap" text-anchor="end">odds ratio 5.89 per sd</text>
+  </g>
+  <!-- P2 -->
+  <g class="row r2">
+    <rect x="20" y="132" width="720" height="44" rx="6" fill="#1f2937"/>
+    <rect x="20" y="132" width="54" height="44" rx="6" fill="#e5e7eb"/>
+    <text x="47" y="161" class="pos" text-anchor="middle">P2</text>
+    <rect x="86" y="140" width="5" height="28" fill="#f97316"/>
+    <text x="104" y="161" class="name">TEAM FORM</text>
+    <text x="722" y="161" class="gap" text-anchor="end">odds ratio 1.81 per sd</text>
+  </g>
+  <!-- P3 -->
+  <g class="row r3">
+    <rect x="20" y="184" width="720" height="44" rx="6" fill="#1f2937"/>
+    <rect x="20" y="184" width="54" height="44" rx="6" fill="#d97706"/>
+    <text x="47" y="213" class="pos" text-anchor="middle">P3</text>
+    <rect x="86" y="192" width="5" height="28" fill="#a3e635"/>
+    <text x="104" y="213" class="name">QUALIFYING GAP</text>
+    <text x="722" y="213" class="gap" text-anchor="end">odds ratio 0.80 per sd</text>
+  </g>
+  <!-- P4 -->
+  <g class="row r4">
+    <rect x="20" y="236" width="720" height="44" rx="6" fill="#1f2937"/>
+    <rect x="20" y="236" width="54" height="44" rx="6" fill="#374151"/>
+    <text x="47" y="265" class="pos" text-anchor="middle" fill="#ffffff" style="fill:#ffffff">P4</text>
+    <rect x="86" y="244" width="5" height="28" fill="#94a3b8"/>
+    <text x="104" y="265" class="name">WIND</text>
+    <text x="722" y="265" class="gap" text-anchor="end">no clear effect (0.98)</text>
+  </g>
+  <!-- P5 -->
+  <g class="row r5">
+    <rect x="20" y="288" width="720" height="44" rx="6" fill="#1f2937"/>
+    <rect x="20" y="288" width="54" height="44" rx="6" fill="#374151"/>
+    <text x="47" y="317" class="pos" text-anchor="middle" style="fill:#ffffff">P5</text>
+    <rect x="86" y="296" width="5" height="28" fill="#94a3b8"/>
+    <text x="104" y="317" class="name">TEMPERATURE</text>
+    <text x="722" y="317" class="gap" text-anchor="end">no clear effect (0.97)</text>
+  </g>
+  <!-- DNF -->
+  <g class="row r6">
+    <rect x="20" y="340" width="720" height="44" rx="6" fill="#1f2937"/>
+    <rect class="dnf" x="20" y="340" width="54" height="44" rx="6" fill="#dc2626"/>
+    <text x="47" y="368" class="pos" text-anchor="middle" style="fill:#ffffff; font-size:16px">DNF</text>
+    <rect x="86" y="348" width="5" height="28" fill="#3b82f6"/>
+    <text x="104" y="369" class="name">RAIN</text>
+    <text x="722" y="369" class="gap" text-anchor="end">0.98 once retirements are counted</text>
+  </g>
+
+  <text x="28" y="404" class="note">Logistic regression for gaining places, trained on 2014 to 2021.</text>
+  <text x="28" y="420" class="note">Rain: model over all starters, where a retirement counts as no gain.</text>
+</svg>

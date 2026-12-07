@@ -26,9 +26,52 @@ The analysis covers the 2014 to 2025 seasons. The 2026 season is left out: its c
 
 ## Results
 
-Rain is associated with more positions gained by finishers: with grid, qualifying gap, team form and circuit held fixed, a finisher in a wet race has 1.50 times the odds of gaining places (95% CI 1.10 to 2.04, p = 0.010), although finishers of one race are not independent, so the interval is too narrow. There is no clear association between rain and the number of overtakes in a race (odds ratio 0.39, 95% CI 0.12 to 1.26), and temperature and wind show no clear association with either outcome. The grid position, team form and the circuit (its earlier overtake count and whether it is a street circuit) dominate both the odds ratios and the SHAP values; the race-level models are close to chance on the test seasons. A robustness run with the Open-Meteo rain label alone agrees: the wet odds ratio for gaining places is 1.38 (95% CI 1.00 to 1.91, p = 0.049). Two checks weaken the rain result: counted over all starters, with a retirement as no gain, the wet odds ratio is 0.98 (95% CI 0.76 to 1.25), so the effect holds only among finishers and is likely tied to the extra retirements in wet races, and resampling whole races widens the finisher interval to 0.92 to 2.61. A quasi-Poisson model of the overtake count also finds no clear rain effect (rate ratio 0.92, 95% CI 0.73 to 1.17) and predicts the test seasons no better than the training mean (MAE 13.80 against 13.89).
+<p align="center">
+  <img src="assets/lights_out.svg" alt="Five start lights come on one by one and go out" width="420">
+</p>
+
+Rain is not the great leveller. Finishers of wet races do gain more places, but the gain comes from the cars that retire: once retirements are counted, rain no longer changes the chance of gaining places. Rain is not clearly linked to the amount of overtaking either. Where a driver starts, how fast the car is and the circuit decide far more than the weather.
+
+<p align="center">
+  <img src="assets/results_card.svg" alt="Classification of the factors: grid position, team form and qualifying gap first; wind and temperature with no clear effect; rain as a retirement" width="640">
+</p>
+
+- **Positions gained by finishers:** a finisher in a wet race has 1.50 times the odds of gaining places (95% CI 1.10 to 2.04), with grid, qualifying gap, team form and circuit held fixed.
+- **The same, over all starters:** with a retirement counted as no gain, the wet odds ratio is 0.98 (95% CI 0.76 to 1.25). Wet races lose more cars, and the cars behind move up without passing anyone.
+- **Drivers of one race are not independent:** resampling whole races widens the finisher interval to 0.92 to 2.61, which includes 1.
+- **Overtakes:** no clear rain effect, as a high or low race (odds ratio 0.39, 95% CI 0.12 to 1.26) or as a count (quasi-Poisson rate ratio 0.92, 95% CI 0.73 to 1.17). The count model rules out large effects.
+- **Temperature and wind:** no clear association with either outcome.
+- **Models:** the race-level models are close to chance on the test seasons (2022 to 2025); the finisher model beats the grid rule (accuracy 0.703 against 0.673), mostly through the grid itself.
+- **Rain label:** the conclusions are the same with the Open-Meteo rain label alone (wet odds ratio for finishers 1.38, 95% CI 1.00 to 1.91).
+
+<p align="center">
+  <img src="reports/figures/eda_positions_gained_wet_dry.png" alt="Positions gained by finishers in dry and wet races" width="49%">
+  <img src="reports/figures/shap_global_entries.png" alt="Mean absolute SHAP value per feature in the finisher model" width="49%">
+</p>
+
+## Pipeline
+
+```mermaid
+flowchart LR
+    A[RaceData<br/>results, laps, events] --> C[Profiling<br/>and quality]
+    B[Open-Meteo<br/>hourly weather] --> C
+    W[Wikipedia<br/>circuit features] --> C
+    T[F1 live timing<br/>trackside weather] --> C
+    R[RacingPass<br/>10-race sample] --> C
+    C --> D[Cleaning and<br/>entity matching]
+    D --> E[Overtake count<br/>from lap positions]
+    D --> F[Wet label:<br/>Open-Meteo + trackside]
+    E --> G[(races + race_entries)]
+    F --> G
+    G --> H[Features]
+    H --> I[Logistic regression<br/>and Random Forest]
+    I --> J[Odds ratios<br/>and SHAP]
+```
 
 ## Data sources
+
+<details>
+<summary>Show</summary>
 
 | Source | Used for | URL | Licence | Version / download date |
 |---|---|---|---|---|
@@ -38,7 +81,12 @@ Rain is associated with more positions gained by finishers: with grid, qualifyin
 | RacingPass overtaking counts | validation sample, copied by hand: overtakes per Grand Prix for 10 races, used only to check the overtake count computed from lap data | https://racingpass.net/past-seasons/ | terms of use to be checked | `data/raw/racingpass_sample.csv` (season, race, overtakes), copied December 2026 |
 | Wikipedia circuit articles | circuit length, number of corners, street circuit | https://en.wikipedia.org | CC BY-SA 4.0 | articles as of 2026-11-30 |
 
+</details>
+
 ## Known data issues
+
+<details>
+<summary>Show</summary>
 
 - Some entries are missing their starting or finishing position, or have them entered incorrectly.
 - Team and driver names change over time (for example Toro Rosso, then AlphaTauri, then RB).
@@ -46,7 +94,12 @@ Rain is associated with more positions gained by finishers: with grid, qualifyin
 - Different sources report different weather conditions for the same race: Open-Meteo is a regional reanalysis, the trackside data is measured at the circuit.
 - Lap and session times differ between sources and formats.
 
+</details>
+
 ## Data cleaning and integration
+
+<details>
+<summary>Show</summary>
 
 Names are normalised (lowercase, accents and spaces removed) before matching. Event tables, circuits and teams are matched to RaceData keys exactly where possible, then by string similarity with rules and manual review of borderline cases. Renamed teams are mapped to one team lineage with a conversion table. Qualifying times are converted to seconds.
 
@@ -54,7 +107,12 @@ Rows and races that cannot be used are dropped and listed in the notebook: 11 no
 
 The integrated dataset follows a relational model: `races.csv` (one row per race: weather, circuit, events, overtakes) and `race_entries.csv` (one row per driver and race: grid, result, positions gained), joined by `raceId`. The model tables `features_races.csv` and `features_entries.csv` are derived from it.
 
+</details>
+
 ## Features
+
+<details>
+<summary>Show</summary>
 
 The features are chosen and justified in section 6 of the notebook. `wet_fused` is used in the main run and `wet_openmeteo` in the robustness run; the two never enter a model together.
 
@@ -77,11 +135,16 @@ The features are chosen and justified in section 6 of the notebook. `wet_fused` 
 
 `precip_mm` is not used next to a wet label, and humidity is not in the Open-Meteo request, so neither is a model feature.
 
+</details>
+
 ## Ethics
 
 The project uses public race results and weather records. The results concern named professional drivers and are public; no personal attributes beyond race performance are used. Results describe associations in historical data and are not judgements of drivers or teams.
 
 ## How to run
+
+<details>
+<summary>Show</summary>
 
 Create an environment with Python 3.11 or 3.13 (tested with Python 3.11 and 3.13), either with conda or with a venv, and install the pinned requirements.
 
@@ -110,3 +173,5 @@ Trackside weather: data from the Formula 1 live timing service, obtained with Fa
 ```
 jupyter nbconvert --to notebook --execute f1_weather_overtaking.ipynb --output f1_weather_overtaking.ipynb
 ```
+
+</details>
