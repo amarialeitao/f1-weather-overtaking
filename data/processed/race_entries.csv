@@ -81,7 +81,7 @@ raceId,driverId,constructorId,lineage,grid,grid_official,position,positionOrder,
 903,13,3,williams,6,6.0,15,15,+1 Lap,1,-9,0,0,0,3
 903,821,15,sauber,17,17.0,16,16,+1 Lap,1,1,1,0,0,1
 903,824,206,manor,19,19.0,17,17,+1 Lap,1,2,1,0,0,0
-903,155,207,caterham,18,18.0,18,18,+1 Lap,1,0,0,0,0,3
+903,155,207,caterham,18,18.0,18,18,+1 Lap,1,0,0,0,0,2
 903,820,206,manor,21,21.0,19,19,+2 Laps,1,2,1,0,0,0
 903,828,207,caterham,20,20.0,20,20,+2 Laps,1,0,0,0,0,0
 903,154,208,alpine,10,10.0,,21,Gearbox,0,,,0,0,1
