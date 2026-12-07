@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Animated banner: a race car driving through the rain" width="100%">
+  <img src="assets/banner.svg" alt="Animated banner: one race car overtaking another in the rain" width="100%">
 </p>
 
 <p align="center">
