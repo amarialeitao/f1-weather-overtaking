@@ -88,7 +88,7 @@ pip install -r requirements.txt
 
 Then run the notebook. The first run fetches hourly weather into `data/raw/weather/` (one JSON per race, needs internet); later runs read that cache.
 
-The first run also downloads the RacingPass race pages into `data/raw/racingpass/` and the trackside weather with FastF1 into `data/raw/trackside_weather/` (needs internet and is slow: one request per page, one download per race). FastF1 keeps its own cache in `data/raw/fastf1_cache/`; do not commit that folder.
+The first run also downloads the RacingPass race pages into `data/raw/racingpass/` and the trackside weather with FastF1 into `data/raw/trackside_weather/` (needs internet and is slow: one request per page, one download per race). FastF1 keeps its own download cache in `~/.fastf1_cache`, outside the repository. FastF1 signs in to a Formula 1 account when `F1_USERNAME` and `F1_PASSWORD` are set as environment variables; without them it continues unauthenticated.
 
 ```
 jupyter nbconvert --to notebook --execute f1_weather_overtaking.ipynb --output f1_weather_overtaking.ipynb
