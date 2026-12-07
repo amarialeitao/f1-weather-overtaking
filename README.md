@@ -31,7 +31,7 @@ The analysis covers the 2014–2026 seasons. Models are compared in pairs: an in
 | Formula 1 World Championship (Ergast data, Kaggle) | race results, grid and finishing positions, circuits, status | https://www.kaggle.com/datasets/rohanrao/formula-1-world-championship-1950-2020 | CC0 1.0 | reference dataset |
 | RaceData (TracingInsights, updated copy of the same Ergast tables, plus safety car, VSC and red-flag tables) | same tables through the 2026 season | https://github.com/TracingInsights/RaceData | CC0 1.0 | commit fdaf8bc, 2026-11-30 |
 | Open-Meteo Historical Weather API | hourly rain, temperature, wind at each circuit during the race | https://open-meteo.com/en/docs/historical-weather-api | CC BY 4.0 | ERA5-Land reanalysis, fetched on first run |
-| TracingInsights raw session data | trackside weather (air and track temperature, humidity, rainfall, wind) from 2018, to compare with Open-Meteo | https://tracinginsights.com/analysis/download-raw-data/ | see source | to be downloaded |
+| TracingInsights raw session data (official F1 live timing), fetched with the FastF1 library | trackside weather (air and track temperature, humidity, rainfall, wind) from 2018, to compare with Open-Meteo | https://tracinginsights.com/analysis/download-raw-data/ , https://github.com/theOehrly/Fast-F1 | see source | FastF1 3.10.0, fetched on first run |
 | RacingPass overtaking data | number of overtakes per Grand Prix, 2014-2023 and four races of 2024 | https://racingpass.net/past-seasons/ | terms of use to be checked | fetched on first run, one table per race |
 | Wikipedia circuit articles | circuit length, number of corners, street circuit | https://en.wikipedia.org | CC BY-SA 4.0 | articles as of 2026-11-30 |
 
@@ -87,6 +87,8 @@ pip install -r requirements.txt
 `setuptools` is pinned to 80.10.2 (ydata-profiling needs `pkg_resources`, removed in setuptools 82).
 
 Then run the notebook. The first run fetches hourly weather into `data/raw/weather/` (one JSON per race, needs internet); later runs read that cache.
+
+The first run also downloads the RacingPass race pages into `data/raw/racingpass/` and the trackside weather with FastF1 into `data/raw/trackside_weather/` (needs internet and is slow: one request per page, one download per race). FastF1 keeps its own cache in `data/raw/fastf1_cache/`; do not commit that folder.
 
 ```
 jupyter nbconvert --to notebook --execute f1_weather_overtaking.ipynb --output f1_weather_overtaking.ipynb
