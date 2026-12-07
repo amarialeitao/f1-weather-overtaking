@@ -32,7 +32,7 @@ The analysis covers the 2014–2026 seasons. Models are compared in pairs: an in
 | RaceData (TracingInsights, updated copy of the same Ergast tables, plus safety car, VSC and red-flag tables) | same tables through the 2026 season | https://github.com/TracingInsights/RaceData | CC0 1.0 | commit fdaf8bc, 2026-11-30 |
 | Open-Meteo Historical Weather API | hourly rain, temperature, wind at each circuit during the race | https://open-meteo.com/en/docs/historical-weather-api | CC BY 4.0 | ERA5-Land reanalysis, fetched on first run |
 | TracingInsights raw session data | trackside weather (air and track temperature, humidity, rainfall, wind) from 2018, to compare with Open-Meteo | https://tracinginsights.com/analysis/download-raw-data/ | see source | to be downloaded |
-| RacingPass overtaking data | number of overtakes per Grand Prix | https://racingpass.net/past-seasons/ | see source | to be collected |
+| RacingPass overtaking data | number of overtakes per Grand Prix, 2014-2023 and four races of 2024 | https://racingpass.net/past-seasons/ | terms of use to be checked | fetched on first run, one table per race |
 | Wikipedia circuit articles | circuit length, number of corners, street circuit | https://en.wikipedia.org | CC BY-SA 4.0 | articles as of 2026-11-30 |
 
 ## Known data issues
