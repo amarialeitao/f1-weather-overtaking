@@ -82,7 +82,7 @@
       @keyframes mist { from { opacity: .55; } to { opacity: .9; } }
 
       .carA { --body: #ff6f59; --trim: #f6e7cb; }
-      .carB { --body: #a3e635; --trim: #334155; }
+      .carB { --body: #1d4ed8; --trim: #facc15; }
     </style>
   </defs>
 
