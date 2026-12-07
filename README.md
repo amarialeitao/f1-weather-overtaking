@@ -22,7 +22,7 @@ Group project for Foundations of Data Science (MSc Data Science, 2026/27).
 - **Predictive:** predict whether the chances of overtaking are higher or lower under given weather conditions.
 - **Descriptive / exploratory:** identify which weather factors (rain, temperature, wind, humidity) are most strongly associated with positions gained or lost and with the number of overtakes, and how weather changes the chance of winning from a given grid position.
 
-The analysis covers the 2014–2025 seasons. The 2026 season is left out: its cars follow a new set of technical rules, and as those rules only started in 2026 there are far fewer races under them than under the earlier rule sets (2014-2021 and 2022-2025), so one partial season of different cars would be a small group that behaves differently. Models are compared in pairs: an interpretable model (logistic regression) and a black-box model (random forest) explained with SHAP.
+The analysis covers the 2014–2025 seasons. The 2026 season is left out: its cars follow a new set of technical rules, and as those rules only started in 2026 there are far fewer races under them than under the earlier rule sets (2014-2021 and 2022-2025), so one partial season of different cars would be a small group that behaves differently. Models are compared in pairs: an interpretable model (logistic regression) and a black-box model (random forest) explained with SHAP (lecture L10, Explainability).
 
 ## Data sources
 
