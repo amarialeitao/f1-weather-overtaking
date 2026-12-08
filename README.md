@@ -76,7 +76,7 @@ flowchart LR
 | Source | Used for | URL | Licence | Version / download date |
 |---|---|---|---|---|
 | RaceData (TracingInsights mirror of the Ergast/Jolpica tables, with safety car, VSC, red-flag, lap_times and pit_stops tables); the copy loaded by the notebook | results, grid, qualifying, races, circuits, status, team names, lap-by-lap positions and pit stops for the overtake count, safety car and red-flag events | https://github.com/TracingInsights/RaceData | CC0 1.0 | commit fdaf8bc9db917b9e44a6caeb0447282ebccee9f2, downloaded 2026-11-30 |
-| Open-Meteo Historical Weather API (ERA5-Land reanalysis) | hourly precipitation, temperature and wind at each circuit from the race start to +2 h | https://open-meteo.com/en/docs/historical-weather-api | CC BY 4.0 | fetched December 2026, cached in `data/raw/weather/` |
+| Open-Meteo Historical Weather API, ERA5-Land reanalysis requested explicitly (`models=era5_land`) | hourly precipitation, temperature and wind at each circuit over the two hours from the race start | https://open-meteo.com/en/docs/historical-weather-api | CC BY 4.0 | fetched December 2026, cached in `data/raw/weather_era5land/` |
 | Formula 1 live timing data, fetched with the FastF1 library | trackside weather (rain, air temperature, wind, humidity) for 43 races of 2018-2025, to check and correct the Open-Meteo rain label | https://github.com/theOehrly/Fast-F1 | data of the Formula 1 companies; reused here only in a limited way, for education and research | FastF1 3.10.0, fetched December 2026. Only the per-race means are in this repository (`data/processed/trackside_weather.csv`, 43 rows); the per-minute files are downloaded by the notebook |
 | RacingPass overtaking counts | validation sample, copied by hand: overtakes per Grand Prix for 10 races, used only to check the overtake count computed from lap data | https://racingpass.net/past-seasons/ | terms of use to be checked | `data/raw/racingpass_sample.csv` (season, race, overtakes), copied December 2026 |
 | Wikipedia circuit articles | circuit length, number of corners, street circuit | https://en.wikipedia.org | CC BY-SA 4.0 | articles as of 2026-11-30 |
@@ -164,7 +164,7 @@ pip install -r requirements.txt
 
 `setuptools` is pinned to 80.10.2 (ydata-profiling needs `pkg_resources`, removed in setuptools 82).
 
-Then run the notebook. It rebuilds every file in `data/processed/` from `data/raw/`. The first run fetches hourly weather into `data/raw/weather/` (one JSON per race, needs internet); later runs read that cache.
+Then run the notebook. It rebuilds every file in `data/processed/` from `data/raw/`. The first run fetches hourly weather into `data/raw/weather_era5land/` (one JSON per race, needs internet); later runs read that cache.
 
 The per-minute trackside files are not part of this repository, because the timing data belong to Formula 1. The notebook downloads them again with FastF1 into `data/raw/trackside_weather/` (needs internet and is slow: one download per race). The download is limited to 500 calls per hour, so the first fetch takes two or three runs about an hour apart. Without them the notebook still runs: it uses the per-race table `data/processed/trackside_weather.csv` and skips the profiling of the raw samples. FastF1 keeps its own download cache in `~/.fastf1_cache`, outside the repository. FastF1 signs in to a Formula 1 account when `F1_USERNAME` and `F1_PASSWORD` are set as environment variables; without them it continues unauthenticated.
 
