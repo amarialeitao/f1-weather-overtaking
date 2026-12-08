@@ -30,19 +30,20 @@ The analysis covers the 2014 to 2025 seasons. The 2026 season is left out: its c
   <img src="assets/lights_out.svg" alt="Five start lights come on one by one and go out" width="420">
 </p>
 
-Rain is not the great leveller. Finishers of wet races do gain more places, but the gain comes from the cars that retire: once retirements are counted, rain no longer changes the chance of gaining places. Rain is not clearly linked to the amount of overtaking either. Where a driver starts, how fast the car is and the circuit decide far more than the weather.
+Rain is not the great leveller. With the combined rain label, finishers of wet races gain more places, but the gain comes from the cars that retire: once retirements are counted, rain no longer changes the chance of gaining places, and with the Open-Meteo label alone the finisher result is not clear either. Rain is not linked to the amount of overtaking. Where a driver starts, how fast the car is and the circuit decide far more than the weather.
 
 <p align="center">
   <img src="assets/results_card.svg" alt="Classification of the factors: grid position, team form and qualifying gap first; wind and temperature with no clear effect; rain as a retirement" width="640">
 </p>
 
-- **Positions gained by finishers:** a finisher in a wet race has 1.50 times the odds of gaining places (95% CI 1.10 to 2.04), with grid, qualifying gap, team form and circuit held fixed.
-- **The same, over all starters:** with a retirement counted as no gain, the wet odds ratio is 0.98 (95% CI 0.76 to 1.25). Wet races lose more cars, and the cars behind move up without passing anyone.
-- **Drivers of one race are not independent:** resampling whole races widens the finisher interval to 0.92 to 2.61, which includes 1.
-- **Overtakes:** no clear rain effect, as a high or low race (odds ratio 0.39, 95% CI 0.12 to 1.26) or as a count (quasi-Poisson rate ratio 0.92, 95% CI 0.73 to 1.17). The count model rules out large effects.
+- **Positions gained by finishers:** a finisher in a wet race has 1.52 times the odds of gaining places (95% CI 1.12 to 2.07), with grid, qualifying gap, team form and circuit held fixed.
+- **The same, over all starters:** with a retirement counted as no gain, the wet odds ratio is 1.07 (95% CI 0.83 to 1.36). Wet races lose more cars, and the cars behind move up without passing anyone.
+- **Drivers of one race are not independent:** resampling whole races widens the finisher interval to 0.96 to 2.32, which includes 1.
+- **Overtakes:** no rain effect, as a high or low race (odds ratio 0.88, 95% CI 0.29 to 2.64) or as a count (quasi-Poisson rate ratio 1.00, 95% CI 0.79 to 1.26). The count model rules out large effects.
 - **Temperature and wind:** no clear association with either outcome.
-- **Models:** the race-level models are close to chance on the test seasons (2022 to 2025); the finisher model beats the grid rule (accuracy 0.703 against 0.673), mostly through the grid itself.
-- **Rain label:** the conclusions are the same with the Open-Meteo rain label alone (wet odds ratio for finishers 1.38, 95% CI 1.00 to 1.91).
+- **Models:** the race-level models are close to chance or below it on the test seasons (2022 to 2025; logistic regression accuracy 0.396, Random Forest 0.538, majority baseline 0.451); the finisher model beats the grid rule (accuracy 0.700 against 0.673), mostly through the grid itself.
+- **Rain label:** with the Open-Meteo rain label alone the overtake result is the same (odds ratio 1.02), but the finisher result is weaker and no longer clear (wet odds ratio 1.27, 95% CI 0.88 to 1.85). The combined label adds 13 races that are wet at the track and dry in Open-Meteo.
+- **Weather data:** the Open-Meteo label agrees with race reports in 10 of 17 known races; 6 of the 10 races reported as wet have 0.3 mm or less in the window, so the reanalysis misses rain in known wet races.
 
 <p align="center">
   <img src="reports/figures/eda_positions_gained_wet_dry.png" alt="Positions gained by finishers in dry and wet races" width="49%">
