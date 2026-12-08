@@ -30,19 +30,20 @@ The analysis covers the 2014 to 2025 seasons. The 2026 season is left out: its c
   <img src="assets/lights_out.svg" alt="Five start lights come on one by one and go out" width="420">
 </p>
 
-Rain is not the great leveller. Finishers of wet races do gain more places, but the gain comes from the cars that retire: once retirements are counted, rain no longer changes the chance of gaining places. Rain is not clearly linked to the amount of overtaking either. Where a driver starts, how fast the car is and the circuit decide far more than the weather.
+Rain is not the great leveller. With the combined rain label, finishers of wet races gain more places, but the gain comes from the cars that retire: once retirements are counted, rain no longer changes the chance of gaining places, and with the Open-Meteo label alone the finisher result is not clear either. Rain is not linked to the amount of overtaking. Where a driver starts, how fast the car is and the circuit decide far more than the weather.
 
 <p align="center">
   <img src="assets/results_card.svg" alt="Classification of the factors: grid position, team form and qualifying gap first; wind and temperature with no clear effect; rain as a retirement" width="640">
 </p>
 
-- **Positions gained by finishers:** a finisher in a wet race has 1.50 times the odds of gaining places (95% CI 1.10 to 2.04), with grid, qualifying gap, team form and circuit held fixed.
-- **The same, over all starters:** with a retirement counted as no gain, the wet odds ratio is 0.98 (95% CI 0.76 to 1.25). Wet races lose more cars, and the cars behind move up without passing anyone.
-- **Drivers of one race are not independent:** resampling whole races widens the finisher interval to 0.92 to 2.61, which includes 1.
-- **Overtakes:** no clear rain effect, as a high or low race (odds ratio 0.39, 95% CI 0.12 to 1.26) or as a count (quasi-Poisson rate ratio 0.92, 95% CI 0.73 to 1.17). The count model rules out large effects.
+- **Positions gained by finishers:** a finisher in a wet race has 1.52 times the odds of gaining places (95% CI 1.12 to 2.07), with grid, qualifying gap, team form and circuit held fixed.
+- **The same, over all starters:** with a retirement counted as no gain, the wet odds ratio is 1.07 (95% CI 0.83 to 1.36). Wet races lose more cars, and the cars behind move up without passing anyone.
+- **Drivers of one race are not independent:** resampling whole races widens the finisher interval to 0.96 to 2.32, which includes 1.
+- **Overtakes:** no rain effect, as a high or low race (odds ratio 0.88, 95% CI 0.29 to 2.64) or as a count (quasi-Poisson rate ratio 1.00, 95% CI 0.79 to 1.26). The count model rules out large effects.
 - **Temperature and wind:** no clear association with either outcome.
-- **Models:** the race-level models are close to chance on the test seasons (2022 to 2025); the finisher model beats the grid rule (accuracy 0.703 against 0.673), mostly through the grid itself.
-- **Rain label:** the conclusions are the same with the Open-Meteo rain label alone (wet odds ratio for finishers 1.38, 95% CI 1.00 to 1.91).
+- **Models:** the race-level models are close to chance or below it on the test seasons (2022 to 2025; logistic regression accuracy 0.396, Random Forest 0.538, majority baseline 0.451); the finisher model beats the grid rule (accuracy 0.700 against 0.673), mostly through the grid itself.
+- **Rain label:** with the Open-Meteo rain label alone the overtake result is the same (odds ratio 1.02), but the finisher result is weaker and no longer clear (wet odds ratio 1.27, 95% CI 0.88 to 1.85). The combined label adds 13 races that are wet at the track and dry in Open-Meteo.
+- **Weather data:** the Open-Meteo label agrees with race reports in 10 of 17 known races; 6 of the 10 races reported as wet have 0.3 mm or less in the window, so the reanalysis misses rain in known wet races.
 
 <p align="center">
   <img src="reports/figures/eda_positions_gained_wet_dry.png" alt="Positions gained by finishers in dry and wet races" width="49%">
@@ -76,7 +77,7 @@ flowchart LR
 | Source | Used for | URL | Licence | Version / download date |
 |---|---|---|---|---|
 | RaceData (TracingInsights mirror of the Ergast/Jolpica tables, with safety car, VSC, red-flag, lap_times and pit_stops tables); the copy loaded by the notebook | results, grid, qualifying, races, circuits, status, team names, lap-by-lap positions and pit stops for the overtake count, safety car and red-flag events | https://github.com/TracingInsights/RaceData | CC0 1.0 | commit fdaf8bc9db917b9e44a6caeb0447282ebccee9f2, downloaded 2026-11-30 |
-| Open-Meteo Historical Weather API (ERA5-Land reanalysis) | hourly precipitation, temperature and wind at each circuit from the race start to +2 h | https://open-meteo.com/en/docs/historical-weather-api | CC BY 4.0 | fetched December 2026, cached in `data/raw/weather/` |
+| Open-Meteo Historical Weather API, ERA5 reanalysis family requested explicitly (`models=era5_seamless`: ERA5-Land, with ERA5 where the land cell is water) | hourly precipitation, temperature and wind at each circuit over the two hours from the race start | https://open-meteo.com/en/docs/historical-weather-api | CC BY 4.0 | fetched December 2026, cached in `data/raw/weather_era5/` |
 | Formula 1 live timing data, fetched with the FastF1 library | trackside weather (rain, air temperature, wind, humidity) for 43 races of 2018-2025, to check and correct the Open-Meteo rain label | https://github.com/theOehrly/Fast-F1 | data of the Formula 1 companies; reused here only in a limited way, for education and research | FastF1 3.10.0, fetched December 2026. cached per race in `data/raw/trackside_weather/` (submission branch only) and summarised in `data/processed/trackside_weather.csv` |
 | RacingPass overtaking counts | validation sample, copied by hand: overtakes per Grand Prix for 10 races, used only to check the overtake count computed from lap data | https://racingpass.net/past-seasons/ | terms of use to be checked | `data/raw/racingpass_sample.csv` (season, race, overtakes), copied December 2026 |
 | Wikipedia circuit articles | circuit length, number of corners, street circuit | https://en.wikipedia.org | CC BY-SA 4.0 | articles as of 2026-11-30 |
@@ -164,7 +165,7 @@ pip install -r requirements.txt
 
 `setuptools` is pinned to 80.10.2 (ydata-profiling needs `pkg_resources`, removed in setuptools 82).
 
-Then run the notebook. It rebuilds every file in `data/processed/` from `data/raw/`. The first run fetches hourly weather into `data/raw/weather/` (one JSON per race, needs internet); later runs read that cache.
+Then run the notebook. It rebuilds every file in `data/processed/` from `data/raw/`. The first run fetches hourly weather into `data/raw/weather_era5/` (one JSON per race, needs internet); later runs read that cache.
 
 This submission branch includes the per-minute trackside files in `data/raw/trackside_weather/`; the public branch keeps only the per-race table, because the timing data belong to Formula 1. When the files are missing, the notebook downloads them with FastF1 (needs internet and is slow: one download per race). The download is limited to 500 calls per hour, so the first fetch takes two or three runs about an hour apart. Without them the notebook still runs: it uses the per-race table `data/processed/trackside_weather.csv` and skips the profiling of the raw samples. FastF1 keeps its own download cache in `~/.fastf1_cache`, outside the repository. FastF1 signs in to a Formula 1 account when `F1_USERNAME` and `F1_PASSWORD` are set as environment variables; without them it continues unauthenticated.
 

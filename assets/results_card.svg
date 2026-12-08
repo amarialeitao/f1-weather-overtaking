@@ -31,7 +31,7 @@
     <text x="47" y="109" class="pos" text-anchor="middle">P1</text>
     <rect x="86" y="88" width="5" height="28" fill="#60a5fa"/>
     <text x="104" y="109" class="name">GRID POSITION</text>
-    <text x="722" y="109" class="gap" text-anchor="end">odds ratio 5.89 per sd</text>
+    <text x="722" y="109" class="gap" text-anchor="end">odds ratio 5.84 per sd</text>
   </g>
   <!-- P2 -->
   <g class="row r2">
@@ -49,7 +49,7 @@
     <text x="47" y="213" class="pos" text-anchor="middle">P3</text>
     <rect x="86" y="192" width="5" height="28" fill="#a3e635"/>
     <text x="104" y="213" class="name">QUALIFYING GAP</text>
-    <text x="722" y="213" class="gap" text-anchor="end">odds ratio 0.80 per sd</text>
+    <text x="722" y="213" class="gap" text-anchor="end">odds ratio 0.81 per sd</text>
   </g>
   <!-- P4 -->
   <g class="row r4">
@@ -58,7 +58,7 @@
     <text x="47" y="265" class="pos" text-anchor="middle" fill="#ffffff" style="fill:#ffffff">P4</text>
     <rect x="86" y="244" width="5" height="28" fill="#94a3b8"/>
     <text x="104" y="265" class="name">WIND</text>
-    <text x="722" y="265" class="gap" text-anchor="end">no clear effect (0.98)</text>
+    <text x="722" y="265" class="gap" text-anchor="end">no clear effect (1.03)</text>
   </g>
   <!-- P5 -->
   <g class="row r5">
@@ -76,7 +76,7 @@
     <text x="47" y="368" class="pos" text-anchor="middle" style="fill:#ffffff; font-size:16px">DNF</text>
     <rect x="86" y="348" width="5" height="28" fill="#3b82f6"/>
     <text x="104" y="369" class="name">RAIN</text>
-    <text x="722" y="369" class="gap" text-anchor="end">0.98 once retirements are counted</text>
+    <text x="722" y="369" class="gap" text-anchor="end">1.07 once retirements are counted</text>
   </g>
 
   <text x="28" y="404" class="note">Logistic regression for gaining places, trained on 2014 to 2021.</text>
